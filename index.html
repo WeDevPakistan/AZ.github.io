@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AZ Men Salon - Karachi's premier destination for precision haircuts and world-class grooming services. Located in Saddar, Karachi.">
+    <meta name="keywords"
+        content="barber, men's grooming, haircut, Karachi, Saddar, beard shaping, facial, hot towel shave">
+    <title>AZ Men Salon | Refine Your Style, Elevate Your Confidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===================================
+           AZ Men Salon - Main Stylesheet
+           =================================== */
+
+        /* CSS Variables */
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #c9a962;
+            --accent-color: #d4b873;
+            --text-color: #333333;
+            --text-light: #666666;
+            --text-white: #ffffff;
+            --bg-light: #f8f8f8;
+            --bg-dark: #0f0f1a;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --container-width: 1200px;
+        }
+
+        /* Reset & Base */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-dark);
+            overflow-x: hidden;
+        }
+
+        /* 3D Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Container */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        h4 {
+            font-size: 1.25rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-white);
+            color: var(--primary-color);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Section Styles */
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* ===================================
+           Navigation
+           =================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: transparent;
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(15, 15, 26, 0.95);
+            padding: 10px 0;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Container & SVG Styles */
+        .logo-container {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: 100%;
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        .logo-frame {
+            animation: frameRotate 20s linear infinite;
+            transform-origin: center;
+        }
+
+        .logo-inner-frame {
+            animation: frameRotate 15s linear infinite reverse;
+            transform-origin: center;
+        }
+
+        .logo-text-svg {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo-subtext-svg {
+            font-size: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes frameRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-cta {
+            background-color: var(--secondary-color);
+            color: var(--primary-color) !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-color);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-white);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-white);
+            transition: var(--transition);
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            top: 8px;
+        }
+
+        /* ===================================
+           Hero Section
+           =================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at center, rgba(26, 26, 46, 0.8) 0%, rgba(15, 15, 26, 0.95) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        /* Hero Logo Animation */
+        .hero-logo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 40px;
+            animation: heroLogoFloat 6s ease-in-out infinite;
+        }
+
+        .hero-logo-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-logo-outer {
+            animation: heroOuterRotate 30s linear infinite;
+            transform-origin: center;
+        }
+
+        .hero-logo-mid {
+            animation: heroMidRotate 25s linear infinite reverse;
+            transform-origin: center;
+        }
+
+        .hero-logo-inner {
+            animation: heroInnerRotate 20s linear infinite;
+            transform-origin: center;
+        }
+
+        .hero-logo-text {
+            font-family: var(--font-heading);
+            font-size: 60px;
+            font-weight: 700;
+        }
+
+        .hero-logo-subtext {
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        @keyframes heroLogoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            75% {
+                transform: translateY(-10px) rotate(-2deg);
+            }
+        }
+
+        @keyframes heroOuterRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes heroMidRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes heroInnerRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--text-white);
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+
+        .scroll-indicator {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            margin: 10px auto 0;
+            position: relative;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+
+        /* ===================================
+           About Section
+           =================================== */
+        .about {
+            padding: 100px 0;
+            background-color: var(--text-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .image-placeholder i {
+            font-size: 5rem;
+            color: var(--secondary-color);
+            opacity: 0.3;
+        }
+
+        .about-content .section-label {
+            text-align: left;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            font-size: 2.2rem;
+        }
+
+        .about-text {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===================================
+           Services Section
+           =================================== */
+        .services {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--text-white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary-color);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background-color: rgba(201, 169, 98, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--secondary-color);
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon i {
+            color: var(--primary-color);
+        }
+
+        .service-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .service-description {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===================================
+           Features Section
+           =================================== */
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+        }
+
+        .features .section-label {
+            color: var(--secondary-color);
+        }
+
+        .features .section-title {
+            color: var(--text-white);
+        }
+
+        .features .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .feature-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        /* ===================================
+           Gallery Section
+           =================================== */
+        .gallery {
+            padding: 100px 0;
+            background-color: var(--text-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .gallery-placeholder i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            opacity: 0.3;
+        }
+
+        .gallery-item:hover .gallery-placeholder {
+            transform: scale(1.05);
+        }
+
+        /* ===================================
+           Contact Section
+           =================================== */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(201, 169, 98, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .contact-details p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .contact-details a {
+            color: var(--text-light);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link i {
+            font-size: 1.1rem;
+            color: var(--text-white);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .social-whatsapp:hover {
+            background-color: #25D366;
+        }
+
+        .contact-form-container {
+            background-color: var(--text-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 15px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            transition: var(--transition);
+            background-color: var(--bg-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background-color: var(--text-white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ===================================
+           Footer
+           =================================== */
+        .footer {
+            background-color: var(--bg-dark);
+            padding: 80px 0 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            display: inline-flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 2.5rem;
+        }
+
+        .footer-logo .logo-subtext {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-tagline {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 300px;
+        }
+
+        .footer h4 {
+            font-size: 1.1rem;
+            color: var(--text-white);
+            margin-bottom: 20px;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .footer-links ul,
+        .footer-services ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a,
+        .footer-services a {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-links a:hover,
+        .footer-services a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .footer-contact i {
+            color: var(--secondary-color);
+            width: 16px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom i {
+            color: var(--secondary-color);
+        }
+
+        /* ===================================
+           WhatsApp Floating Buttons
+           =================================== */
+        .whatsapp-float {
+            position: fixed;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            animation: whatsappPulse 2s infinite;
+        }
+
+        .whatsapp-float i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Arslan's button - positioned higher */
+        .whatsapp-arslan {
+            bottom: 110px;
+        }
+
+        /* Zaeem's button - positioned lower */
+        .whatsapp-zaeem {
+            bottom: 30px;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -6px;
+            transform: translateY(-50%);
+            border: 6px solid transparent;
+            border-left-color: var(--primary-color);
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+            right: 75px;
+        }
+
+        @keyframes whatsappPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 4px 25px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        /* ===================================
+           Animations
+           =================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scroll {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ===================================
+           Responsive Design
+           =================================== */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                padding: 40px;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                font-size: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-logo-container {
+                width: 140px;
+                height: 140px;
+            }
+
+            .hero-logo-text {
+                font-size: 48px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-logo-container {
+                width: 120px;
+                height: 120px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                right: 15px;
+            }
+
+            .whatsapp-float i {
+                font-size: 22px;
+            }
+
+            .whatsapp-arslan {
+                bottom: 80px;
+            }
+
+            .whatsapp-zaeem {
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 3D Animated Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-container">
+                    <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#c9a962;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4b873;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="logoGlow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <polygon class="logo-frame" points="60,5 110,30 110,90 60,115 10,90 10,30" fill="none"
+                            stroke="url(#logoGradient)" stroke-width="2" />
+                        <polygon class="logo-inner-frame" points="60,20 95,38 95,82 60,100 25,82 25,38" fill="none"
+                            stroke="url(#logoGradient)" stroke-width="1" opacity="0.5" />
+                        <text x="60" y="72" class="logo-text-svg" fill="url(#logoGradient)" filter="url(#logoGlow)"
+                            text-anchor="middle">AZ</text>
+                        <line class="logo-deco" x1="25" y1="95" x2="95" y2="95" stroke="url(#logoGradient)"
+                            stroke-width="1" />
+                        <text x="60" y="108" class="logo-subtext-svg" fill="#c9a962" text-anchor="middle">SALON</text>
+                    </svg>
+                </div>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="#features" class="nav-link">Why Us</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="https://wa.me/923212812890" target="_blank" rel="noopener"
+                        class="nav-link nav-cta"><i class="fab fa-whatsapp"></i> Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-logo-container">
+                <svg class="hero-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heroLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#c9a962;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#d4b873;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="heroLogoGlow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <polygon class="hero-logo-outer" points="100,10 185,55 185,145 100,190 15,145 15,55" fill="none"
+                        stroke="url(#heroLogoGradient)" stroke-width="2" />
+                    <polygon class="hero-logo-mid" points="100,25 170,60 170,140 100,175 30,140 30,60" fill="none"
+                        stroke="url(#heroLogoGradient)" stroke-width="1.5" opacity="0.6" />
+                    <polygon class="hero-logo-inner" points="100,40 155,68 155,132 100,160 45,132 45,68"
+                        fill="rgba(201,169,98,0.05)" stroke="url(#heroLogoGradient)" stroke-width="1" opacity="0.4" />
+                    <text x="100" y="115" class="hero-logo-text" fill="url(#heroLogoGradient)"
+                        filter="url(#heroLogoGlow)" text-anchor="middle">AZ</text>
+                    <line class="hero-logo-line" x1="30" y1="150" x2="170" y2="150" stroke="url(#heroLogoGradient)"
+                        stroke-width="1.5" />
+                    <text x="100" y="175" class="hero-logo-subtext" fill="#c9a962" text-anchor="middle"
+                        letter-spacing="5">MEN SALON</text>
+                </svg>
+            </div>
+            <h1 class="hero-title">Refine Your Style,<br>Elevate Your Confidence</h1>
+            <p class="hero-subtitle">Karachi's premier destination for precision haircuts and world-class grooming
+                services.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Our Services</a>
+                <a href="https://wa.me/923212812890?text=Hi%20AZ%20Men%20Salon%2C%0AI%20would%20like%20to%20book%20an%20appointment.%20Please%20share%20available%20slots."
+                    target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-whatsapp"></i> Book Appointment
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll to explore</span>
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-label">About Us</span>
+                    <h2 class="section-title">A Tradition of Excellence in Men's Grooming</h2>
+                    <p class="about-text">AZ Men Salon is a contemporary grooming destination located in the bustling
+                        heart of Karachi. Specializing in modern hair styling and traditional barbering, the salon
+                        provides a professional and comfortable environment for the modern man.</p>
+                    <p class="about-text">From precision fades to rejuvenating skin treatments, we offer a comprehensive
+                        suite of services designed to elevate personal style and hygiene. Our expert barbers combine
+                        time-honored techniques with contemporary trends to deliver exceptional results every time.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">1000+</span>
+                            <span class="stat-label">Happy Clients</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">8+</span>
+                            <span class="stat-label">Expert Barbers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Services</span>
+                <h2 class="section-title">Premium Grooming Services</h2>
+                <p class="section-subtitle">Experience world-class treatments tailored to your unique style</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="service-title">Modern & Classic Haircuts</h3>
+                    <p class="service-description">From contemporary fades to timeless classics, our barbers craft the
+                        perfect style for your face shape and personality.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="service-title">Beard Shaping and Grooming</h3>
+                    <p class="service-description">Precision trimming and shaping to keep your beard looking sharp,
+                        clean, and well-maintained.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-soap"></i>
+                    </div>
+                    <h3 class="service-title">Traditional Hot Towel Shaves</h3>
+                    <p class="service-description">Experience the luxury of a classic straight razor shave with hot
+                        towels for the smoothest finish.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="service-title">Signature Facials and Skin Care</h3>
+                    <p class="service-description">Rejuvenating treatments designed specifically for men's skin to
+                        refresh and revitalize.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="service-title">Professional Hair Coloring</h3>
+                    <p class="service-description">Subtle grays coverage or bold color transformations using premium
+                        products.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3 class="service-title">Head and Scalp Massage</h3>
+                    <p class="service-description">Relaxing massage therapy to relieve stress and promote healthy hair
+                        growth.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="service-title">Groom's Special Packages</h3>
+                    <p class="service-description">Comprehensive grooming packages for your special day - weddings,
+                        events, and celebrations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="service-title">Hair Strengthening Treatments</h3>
+                    <p class="service-description">Advanced treatments to nourish, strengthen, and restore your hair's
+                        natural vitality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">The AZ Men Salon Difference</h2>
+                <p class="section-subtitle">What sets us apart from the rest</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3 class="feature-title">Expert Barbers</h3>
+                    <p class="feature-description">Our team specializes in modern hair trends while mastering
+                        traditional barbering techniques.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3 class="feature-title">Hygienic Standards</h3>
+                    <p class="feature-description">We use sanitized tools for every client, ensuring your safety and
+                        peace of mind.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3 class="feature-title">Prime Location</h3>
+                    <p class="feature-description">Centrally located and easily accessible in Saddar, near Taj Medical
+                        Complex.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number">04</div>
+                    <h3 class="feature-title">Premium Experience</h3>
+                    <p class="feature-description">Comfortable waiting area with a premium feel to enhance your visit.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-number">05</div>
+                    <h3 class="feature-title">Transparent Pricing</h3>
+                    <p class="feature-description">Competitive and transparent pricing for all services with no hidden
+                        charges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Work</span>
+                <h2 class="section-title">Style Gallery</h2>
+                <p class="section-subtitle">Browse through our latest transformations</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder"><i class="fas fa-cut"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder"><i class="fas fa-cut"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder"><i class="fas fa-cut"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder"><i class="fas fa-cut"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder"><i class="fas fa-cut"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder"><i class="fas fa-cut"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Get In Touch</span>
+                <h2 class="section-title">Visit Us Today</h2>
+                <p class="section-subtitle">Book your appointment or stop by for a consultation</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>M.A. Jinnah Road, Near Taj Medical Complex, Saddar, Karachi, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Operating Hours</h4>
+                            <p>Monday - Sunday: 11:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p><a href="tel:+923212812890">+92-321-2812890</a> (Arslan)<br>
+                                <a href="tel:+923452886565">+92-345-2886565</a> (Zaeem)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p><a href="mailto:contact@azmensalon.com">contact@azmensalon.com</a></p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/azmensalon" target="_blank" rel="noopener" class="social-link"
+                            aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/azmensalon" target="_blank" rel="noopener"
+                            class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/923212812890" target="_blank" rel="noopener"
+                            class="social-link social-whatsapp" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="service" name="service">
+                                <option value="">Select a Service</option>
+                                <option value="Modern & Classic Haircut">Modern & Classic Haircut</option>
+                                <option value="Beard Shaping and Grooming">Beard Shaping and Grooming</option>
+                                <option value="Traditional Hot Towel Shave">Traditional Hot Towel Shave</option>
+                                <option value="Signature Facial and Skin Care">Signature Facial and Skin Care</option>
+                                <option value="Professional Hair Coloring">Professional Hair Coloring</option>
+                                <option value="Head and Scalp Massage">Head and Scalp Massage</option>
+                                <option value="Groom's Special Package">Groom's Special Package</option>
+                                <option value="Hair Strengthening Treatment">Hair Strengthening Treatment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="date" name="date">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="4"
+                                placeholder="Additional Notes (Optional)"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <span class="logo-text">AZ</span>
+                        <span class="logo-subtext">Men Salon</span>
+                    </a>
+                    <p class="footer-tagline">Refine Your Style, Elevate Your Confidence</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Haircuts</a></li>
+                        <li><a href="#services">Beard Grooming</a></li>
+                        <li><a href="#services">Shaves</a></li>
+                        <li><a href="#services">Facials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Saddar, Karachi</p>
+                    <p><i class="fas fa-phone"></i> +92-321-2812890 (Arslan)</p>
+                    <p><i class="fas fa-phone"></i> +92-345-2886565 (Zaeem)</p>
+                    <p><i class="fas fa-envelope"></i> contact@azmensalon.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AZ Men Salon. All rights reserved.</p>
+                <p>Designed with <i class="fas fa-heart"></i> in Karachi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Support Button - Arslan -->
+    <a href="https://wa.me/923212812890?text=Hi%20AZ%20Men%20Salon%2C%0AI%20need%20support.%20Please%20help%20me."
+        target="_blank" rel="noopener" class="whatsapp-float whatsapp-arslan" aria-label="Contact Arslan on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Need Help? - Arslan</span>
+    </a>
+
+    <!-- WhatsApp Floating Support Button - Zaeem -->
+    <a href="https://wa.me/923452886565?text=Hi%20AZ%20Men%20Salon%2C%0AI%20need%20support.%20Please%20help%20me."
+        target="_blank" rel="noopener" class="whatsapp-float whatsapp-zaeem" aria-label="Contact Zaeem on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Need Help? - Zaeem</span>
+    </a>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        /**
+         * AZ Men Salon - Main JavaScript
+         * Handles all interactive functionality including 3D background and WhatsApp integration
+         */
+
+        // WhatsApp phone number (without + symbol)
+        const WHATSAPP_NUMBER = '923212812890';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize all components
+            initThreeJSBackground();
+            initNavigation();
+            initSmoothScroll();
+            initScrollAnimations();
+            initContactForm();
+            initMobileMenu();
+        });
+
+        /**
+         * Three.js 3D Animated Background
+         * Creates a fully animated 3D particle motion background
+         */
+        function initThreeJSBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas) return;
+
+            // Scene setup
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true
+            });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Create particle system
+            const particleCount = 2000;
+            const particles = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            const sizes = new Float32Array(particleCount);
+
+            // Gold/bronze color palette matching the salon theme
+            const colorPalette = [
+                new THREE.Color(0xc9a962), // Gold
+                new THREE.Color(0xd4b873), // Light gold
+                new THREE.Color(0x1a1a2e), // Dark blue
+                new THREE.Color(0x0f0f1a), // Darker blue
+                new THREE.Color(0x8b7355), // Bronze
+            ];
+
+            for (let i = 0; i < particleCount; i++) {
+                // Random positions
+                positions[i * 3] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+
+                // Random colors from palette
+                const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+
+                // Random sizes
+                sizes[i] = Math.random() * 0.1 + 0.02;
+            }
+
+            particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particles.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            particles.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            // Custom shader material for particles
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true
+            });
+
+            const particleSystem = new THREE.Points(particles, particleMaterial);
+            scene.add(particleSystem);
+
+            // Create floating geometric shapes (icosahedrons)
+            const shapes = [];
+            const shapeGeometry = new THREE.IcosahedronGeometry(0.3, 0);
+            const shapeMaterial = new THREE.MeshBasicMaterial({
+                color: 0xc9a962,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.3
+            });
+
+            for (let i = 0; i < 8; i++) {
+                const shape = new THREE.Mesh(shapeGeometry, shapeMaterial.clone());
+                shape.position.set(
+                    (Math.random() - 0.5) * 15,
+                    (Math.random() - 0.5) * 15,
+                    (Math.random() - 0.5) * 10
+                );
+                shape.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI
+                );
+                shape.userData = {
+                    rotationSpeed: {
+                        x: (Math.random() - 0.5) * 0.01,
+                        y: (Math.random() - 0.5) * 0.01,
+                        z: (Math.random() - 0.5) * 0.01
+                    },
+                    floatSpeed: Math.random() * 0.5 + 0.5,
+                    floatOffset: Math.random() * Math.PI * 2,
+                    originalY: shape.position.y
+                };
+                shapes.push(shape);
+                scene.add(shape);
+            }
+
+            // Camera position
+            camera.position.z = 5;
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetMouseX = 0;
+            let targetMouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                targetMouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            // Animation loop
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.001;
+
+                // Smooth mouse following
+                mouseX += (targetMouseX - mouseX) * 0.05;
+                mouseY += (targetMouseY - mouseY) * 0.05;
+
+                // Rotate particle system
+                particleSystem.rotation.y = time * 0.1;
+                particleSystem.rotation.x = time * 0.05;
+
+                // Animate particles with wave motion
+                const positions = particleSystem.geometry.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    const x = positions[i * 3];
+                    const y = positions[i * 3 + 1];
+                    const z = positions[i * 3 + 2];
+
+                    // Subtle wave motion
+                    positions[i * 3 + 1] = y + Math.sin(time + x) * 0.002;
+                    positions[i * 3] = x + Math.cos(time + y) * 0.002;
+                }
+                particleSystem.geometry.attributes.position.needsUpdate = true;
+
+                // Animate floating shapes
+                shapes.forEach((shape, index) => {
+                    const data = shape.userData;
+
+                    // Rotation
+                    shape.rotation.x += data.rotationSpeed.x;
+                    shape.rotation.y += data.rotationSpeed.y;
+                    shape.rotation.z += data.rotationSpeed.z;
+
+                    // Floating motion
+                    shape.position.y = data.originalY + Math.sin(time * data.floatSpeed + data.floatOffset) * 0.5;
+
+                    // Gentle drift
+                    shape.position.x += Math.sin(time * 0.3 + index) * 0.005;
+                    shape.position.z += Math.cos(time * 0.2 + index) * 0.005;
+                });
+
+                // Camera movement based on mouse
+                camera.position.x = mouseX * 0.5;
+                camera.position.y = mouseY * 0.5;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        /**
+         * Navigation - Handles navbar scroll effects
+         */
+        function initNavigation() {
+            const navbar = document.getElementById('navbar');
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            // Scroll effect for navbar
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!navbar.contains(e.target) && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close mobile menu when clicking a link
+            const navLinks = navMenu.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        navToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        }
+
+        /**
+         * Mobile Menu Toggle
+         */
+        function initMobileMenu() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', function () {
+                    navMenu.classList.toggle('active');
+                    const isExpanded = navMenu.classList.contains('active');
+                    navToggle.setAttribute('aria-expanded', isExpanded);
+                });
+            }
+        }
+
+        /**
+         * Smooth Scrolling for anchor links
+         */
+        function initSmoothScroll() {
+            const links = document.querySelectorAll('a[href^="#"]');
+
+            links.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+
+                    // Skip if it's just "#"
+                    if (href === '#') return;
+
+                    const target = document.querySelector(href);
+
+                    if (target) {
+                        e.preventDefault();
+
+                        const navbarHeight = document.getElementById('navbar').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        /**
+         * Scroll Animations - Fade in elements as they come into view
+         */
+        function initScrollAnimations() {
+            // Elements to animate
+            const animatedElements = document.querySelectorAll(
+                '.service-card, .feature-card, .gallery-item, .about-image, .about-content, .contact-item, .contact-form-container'
+            );
+
+            // Add initial state
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Add delay for staggered effect
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+
+                        // Stop observing once animated
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            animatedElements.forEach(el => observer.observe(el));
+
+            // Active navigation link based on scroll position
+            const sections = document.querySelectorAll('section[id]');
+
+            window.addEventListener('scroll', function () {
+                const scrollPosition = window.scrollY + 100;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        // Remove active class from all nav links
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+
+                        // Add active class to current section's nav link
+                        const activeLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            });
+        }
+
+        /**
+         * Contact Form Handling - Opens WhatsApp with pre-filled appointment details
+         */
+        function initContactForm() {
+            const form = document.getElementById('contactForm');
+
+            if (form) {
+                // Set minimum date to today
+                const dateInput = document.getElementById('date');
+                if (dateInput) {
+                    const today = new Date().toISOString().split('T')[0];
+                    dateInput.setAttribute('min', today);
+                }
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get form data
+                    const formData = new FormData(form);
+                    const name = formData.get('name');
+                    const phone = formData.get('phone');
+                    const service = formData.get('service');
+                    const date = formData.get('date');
+                    const message = formData.get('message');
+
+                    // Validate required fields
+                    if (!name || !phone) {
+                        showNotification('Please fill in all required fields.', 'error');
+                        return;
+                    }
+
+                    // Format date for display
+                    let formattedDate = date;
+                    if (date) {
+                        const dateObj = new Date(date);
+                        formattedDate = dateObj.toLocaleDateString('en-PK', {
+                            weekday: 'long',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+                    }
+
+                    // Build WhatsApp message
+                    let whatsappMessage = `*New Appointment Request* 🪒\n\n`;
+                    whatsappMessage += `*Name:* ${name}\n`;
+                    whatsappMessage += `*Phone:* ${phone}\n`;
+                    if (service) {
+                        whatsappMessage += `*Service:* ${service}\n`;
+                    }
+                    if (formattedDate) {
+                        whatsappMessage += `*Preferred Date:* ${formattedDate}\n`;
+                    }
+                    if (message) {
+                        whatsappMessage += `*Notes:* ${message}\n`;
+                    }
+                    whatsappMessage += `\nPlease confirm my appointment. Thank you!`;
+
+                    // Encode message for URL
+                    const encodedMessage = encodeURIComponent(whatsappMessage);
+                    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+                    // Show notification
+                    showNotification('Redirecting to WhatsApp to complete your booking...', 'success');
+
+                    // Open WhatsApp after a short delay
+                    setTimeout(() => {
+                        window.open(whatsappUrl, '_blank');
+                    }, 1000);
+                });
+            }
+        }
+
+        /**
+         * Show notification message
+         */
+        function showNotification(message, type = 'info') {
+            // Remove existing notification if any
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span class="notification-message">${message}</span>
+                <button class="notification-close" aria-label="Close notification">&times;</button>
+            `;
+
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 16px 20px;
+                background-color: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                border-radius: 4px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                max-width: 400px;
+                font-family: 'Inter', sans-serif;
+            `;
+
+            // Add animation keyframes if not already present
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                    @keyframes slideOut {
+                        from {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                        to {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                    }
+                    .notification-close {
+                        background: none;
+                        border: none;
+                        color: white;
+                        font-size: 1.2rem;
+                        cursor: pointer;
+                        padding: 0;
+                        line-height: 1;
+                        opacity: 0.8;
+                    }
+                    .notification-close:hover {
+                        opacity: 1;
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            document.body.appendChild(notification);
+
+            // Close button functionality
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', () => {
+                notification.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            });
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOut 0.3s ease forwards';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        /**
+         * Gallery Lightbox (placeholder functionality)
+         */
+        function initGallery() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    showNotification('Gallery feature coming soon!', 'info');
+                });
+            });
+        }
+
+        /**
+         * Phone number click tracking (for analytics)
+         */
+        function trackPhoneClick() {
+            const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+            phoneLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    console.log('Phone call initiated:', this.getAttribute('href'));
+                });
+            });
+        }
+
+        // Initialize phone tracking
+        trackPhoneClick();
+
+        // Initialize gallery
+        initGallery();
+
+        // Preloader
+        window.addEventListener('load', function () {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+
+</html>
